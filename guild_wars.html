@@ -16,11 +16,7 @@
       --error-bg: #442222;
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -31,55 +27,32 @@
       overflow-x: hidden;
     }
 
-    .header {
-      text-align: center;
-      margin: 16px 0;
-    }
+    .header { text-align: center; margin: 16px 0; }
     .header h1 {
-      margin: 0;
-      font-size: 28px;
-      color: var(--accent);
-      font-weight: 700;
-      text-shadow: 0 0 6px rgba(255, 215, 0, 0.5);
+      margin: 0; font-size: 28px; color: var(--accent);
+      font-weight: 700; text-shadow: 0 0 6px rgba(255, 215, 0, 0.5);
     }
 
-    /* === Управление (панели сверху) === */
+    /* === Управление === */
     .controls-row {
-      display: flex;
-      gap: 20px;
-      max-width: 1600px;
-      margin: 0 auto;
-      padding: 0 16px;
-      flex-wrap: wrap;
-	  align-items: flex-start;
+      display: flex; gap: 20px; max-width: 1600px; margin: 0 auto;
+      padding: 0 16px; flex-wrap: wrap;
+      align-items: stretch;                 /* панели одной высоты */
     }
-
     .panel {
-      background: var(--panel-bg);
-      border-radius: 8px;
-      overflow: hidden;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
-      flex: 1;
-      min-width: 300px;
+      background: var(--panel-bg); border-radius: 8px; overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4); flex: 1; min-width: 300px;
+      display: flex; flex-direction: column;
     }
-
     .panel-header {
-      padding: 8px 12px;
-      background: rgba(30, 30, 45, 0.8);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 600;
-      font-size: 12px;
-      color: var(--accent);
+      padding: 8px 12px; background: rgba(30,30,45,0.8);
+      display: flex; align-items: center; gap: 8px;
+      font-weight: 600; font-size: 12px; color: var(--accent);
       border-bottom: 1px solid var(--border);
     }
     .panel-header::before {
-      content: "";
-      width: 16px;
-      height: 16px;
-      background-size: contain;
-      background-repeat: no-repeat;
+      content: ""; width: 16px; height: 16px;
+      background-size: contain; background-repeat: no-repeat;
     }
     .panel-header.online::before {
       background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23ffd700"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>');
@@ -87,321 +60,126 @@
     .panel-header.file::before {
       background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23ffd700"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 16H8v-2h8v2zm-2-4H8v-2h8v2zm-2-5H8V7h8v2z"/></svg>');
     }
+    .panel-actions { margin-left: auto; display: flex; gap: 6px; }
+    .mini-btn {
+      background: transparent; border: 1px solid var(--border);
+      color: var(--text-light); border-radius: 4px; padding: 2px 8px;
+      font-size: 13px; cursor: pointer; transition: all 0.2s;
+    }
+    .mini-btn:hover { background: var(--btn-hover); color: var(--text); border-color: var(--accent); }
 
-    .panel-body {
-      padding: 8px;
+    .panel-body { padding: 8px; flex: 1; display: flex; flex-direction: column; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; margin-bottom: 4px; font-size: 12px; color: var(--text-light); }
+    .form-group input, .form-group select {
+      width: 100%; padding: 6px 8px; background: #222; color: var(--text);
+      border: 1px solid var(--border); border-radius: 4px; font-size: 12px;
     }
-
-    .form-group {
-      margin-bottom: 12px;
-    }
-    .form-group label {
-      display: block;
-      margin-bottom: 4px;
-      font-size: 12px;
-      color: var(--text-light);
-    }
-    .form-group input,
-    .form-group select {
-      width: 100%;
-      padding: 6px 8px;
-      background: #222;
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      font-size: 12px;
-    }
-    .form-group input[type="password"] {
-      font-family: monospace;
-    }
+    .form-group input[type="password"] { font-family: monospace; }
 
     .btn {
-      width: 100%;
-      padding: 8px 12px;
-      background: var(--btn-bg);
-      color: white;
-      border: none;
-      border-radius: 4px;
-      font-size: 14px;
-      cursor: pointer;
-      font-weight: 500;
-      transition: background 0.3s;
+      width: 100%; padding: 8px 12px; background: var(--btn-bg); color: white;
+      border: none; border-radius: 4px; font-size: 14px; cursor: pointer;
+      font-weight: 500; transition: background 0.3s;
     }
-    .btn:hover {
-      background: var(--btn-hover);
+    .btn:hover { background: var(--btn-hover); }
+    .btn-primary { background: #4a90e2; }
+    .btn-primary:hover { background: #357abd; }
+
+    /* === Таблица-сводка соперников === */
+    .summary-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 8px; }
+    .summary-table td { border: 1px solid var(--border); padding: 8px 10px; vertical-align: middle; }
+    .summary-table td.day-cell {
+      width: 35%; color: var(--accent); font-weight: 600;
+      background: rgba(30,30,45,0.6); text-align: center;
     }
-    .btn-primary {
-      background: #4a90e2;
+    .summary-table td.opp-cell { width: 65%; color: var(--text); word-break: break-word; }
+    .summary-table td.opp-cell.empty { color: var(--text-light); font-style: italic; }
+
+    #copyStatus, #loadStatus {
+      margin-top: auto; font-size: 12px; text-align: center; min-height: 16px;
+      color: var(--text-light);
     }
-    .btn-primary:hover {
-      background: #357abd;
-    }
+    #copyStatus.ok { color: #6fdc8c; }
+    #copyStatus.err { color: #ff6b6b; }
 
     /* === Ошибки === */
     .error-box {
-      background: var(--error-bg);
-      padding: 14px;
-      border-radius: 6px;
-      margin: 16px auto;
-      max-width: 1600px;
-      font-family: monospace;
-      white-space: pre-wrap;
-      font-size: 14px;
-      display: none;
-      width: calc(100% - 32px);
-      padding-left: 16px;
-      padding-right: 16px;
+      background: var(--error-bg); padding: 14px; border-radius: 6px;
+      margin: 16px auto; max-width: 1600px; font-family: monospace;
+      white-space: pre-wrap; font-size: 14px; display: none;
+      width: calc(100% - 32px); padding-left: 16px; padding-right: 16px;
     }
 
-    /* === Таблицы — ПОЛНАЯ ШИРИНА, БЕЗ ОТСТУПОВ === */
-    .tables-fullwidth {
-      width: 100%;
-      padding: 0 16px;
-      box-sizing: border-box;
+    /* === Вкладки === */
+    .tabs-container { max-width: 1600px; margin: 24px auto 0; padding: 0 16px; }
+    .tabs { display: flex; gap: 4px; margin-bottom: 0; }
+    .tab-btn {
+      padding: 12px 24px; background: var(--panel-bg); color: var(--text-light);
+      border: 1px solid var(--border); border-bottom: none; border-radius: 8px 8px 0 0;
+      cursor: pointer; font-weight: 600; font-size: 14px; transition: all 0.2s;
     }
-
-    .table-wrapper {
-      margin: 16px 0;
+    .tab-btn:hover { background: var(--btn-hover); color: var(--text); }
+    .tab-btn.active {
+      background: var(--bg); color: var(--accent); border-color: var(--accent);
+      border-bottom: 2px solid var(--bg); margin-bottom: -2px; z-index: 2;
     }
+    .tab-content {
+      display: none; background: var(--bg); border: 1px solid var(--accent);
+      border-radius: 0 8px 8px 8px; padding: 16px; min-height: 400px;
+    }
+    .tab-content.active { display: block; }
 
-    /* Заголовки таблиц — над таблицами, без обёртки */
+    /* === Таблицы данных === */
+    .tables-flex-container { display: flex; gap: 24px; width: 100%; box-sizing: border-box; }
+    .table-column { flex: 1; min-width: 0; }
     .table-title {
-      font-size: 22px;
-      font-weight: 600;
-      color: var(--accent);
-      text-align: center;
-      margin: 20px 0 12px;
-      text-shadow: 0 0 4px rgba(255,215,0,0.3);
+      font-size: 22px; font-weight: 600; color: var(--accent); text-align: center;
+      margin: 0 0 12px 0; text-shadow: 0 0 4px rgba(255,215,0,0.3);
     }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-      table-layout: fixed;
-      overflow-x: auto;
-      display: block;
-      white-space: nowrap;
+    table { width: 100%; border-collapse: collapse; font-size: 13px; table-layout: fixed; }
+    .table-header-row th {
+      background: rgba(30,30,45,0.8); font-weight: 600; color: var(--accent);
+      border: 1px solid var(--border); padding: 6px 8px; text-align: center;
+      font-size: 12px; height: auto; vertical-align: middle;
     }
-    /* === ЗАГОЛОВКИ СТОЛБЦОВ ТАБЛИЦЫ === */
-	.table-header-row th {
-	  background: rgba(30, 30, 45, 0.8);
-	  font-weight: 600;
-	  color: var(--accent);
-	  border: 1px solid var(--border);
-	  padding: 6px 8px;        /* меньше padding → ниже высота */
-	  text-align: center;
-	  font-size: 12px;         /* чуть мельче */
-	  height: auto;            /* не фиксировать высоту */
-	  vertical-align: middle;
-	}
-
-	/* === СТРОКИ ДАННЫХ ТАБЛИЦЫ === */
-	.table-body-rows td {
-	  border: 1px solid var(--border);
-	  padding: 8px 8px;
-	  vertical-align: top;
-	  height: 120px;           /* оставить высокими для троопов */
-	  display: table-cell;
-	  line-height: 1.2;
-	  font-size: 13px;
-	}
-    .col-name    { 
-	  width: 20%; 
-	  white-space: normal;
-	}
-    .col-level   { width: 8%; }
-    .col-troops  { width: 40%; }
-    .col-banner  { 
-	  width: 22%;
-	  vertical-align: center;
-	  }
-    .col-class   { width: 22%; }
-
+    .table-body-rows td {
+      border: 1px solid var(--border); padding: 8px 8px; vertical-align: top;
+      height: 120px; display: table-cell; line-height: 1.2; font-size: 13px;
+    }
+    .col-name { width: 20%; white-space: normal; }
+    .col-level { width: 8%; }
+    .col-troops { width: 40%; }
+    .col-banner { width: 22%; vertical-align: middle; }
+    .col-class { width: 22%; }
     .section-header {
-      background: rgba(30, 30, 45, 0.8);
-      padding: 4px 10px;  
-      border-radius: 4px;
-      font-weight: 600;
-      color: var(--accent);
-      margin: 16px 0 8px;
-	  width: 30%; 
-      font-size: 16px;
+      background: rgba(30,30,45,0.8); padding: 4px 10px; border-radius: 4px;
+      font-weight: 600; color: var(--accent); margin: 16px 0 8px; width: 30%; font-size: 16px;
     }
 
     /* === Троопы и иконки === */
-    .troop-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin: 2px 0;
-    }
-    .cw-svg {
-      width: 24px;
-      height: 24px;
-      flex-shrink: 0;
-    }
-    .cw-svg svg {
-      width: 100%;
-      height: 100%;
+    .troop-row { display: flex; align-items: center; gap: 6px; margin: 2px 0; }
+    .cw-svg { width: 24px; height: 24px; flex-shrink: 0; }
+    .cw-svg svg { width: 100%; height: 100%; }
+    .banner-icon, .class-icon { display: flex; align-items: center; gap: 8px; }
+    .banner-icon img, .class-icon img {
+      width: 64px; height: 64px; object-fit: contain; border-radius: 4px;
+      background: #222; border: 1px solid var(--border);
     }
 
-    .banner-icon, .class-icon {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .banner-icon img,
-    .class-icon img {
-      width: 64px;
-      height: 64px;
-      object-fit: contain;
-      border-radius: 4px;
-      background: #222;
-      border: 1px solid var(--border);
-    }
+    /* === Формы === */
+    .form-grid-three { display: flex; gap: 12px; }
+    .form-col-three { flex: 1; min-width: 0; }
+    .event-select-container { display: flex; flex-direction: column; gap: 4px; }
+    .event-description { font-size: 11px; color: var(--text-light); margin-top: 4px; line-height: 1.3; }
+    #eventIdError { color: #ff6b6b; margin-top: 4px; font-size: 12px; display: none; }
 
-    /* === Для мобильных — панели стекаются, таблицы остаются full-width */
     @media (max-width: 900px) {
-      .controls-row {
-        flex-direction: column;
-      }
-      .tables-fullwidth {
-        padding: 0;
-      }
-    }
-	/* === ДВУХКОЛОНОЧНЫЙ БЛОК ТАБЛИЦ === */
-	.tables-flex-container {
-	  display: flex;
-	  gap: 24px;
-	  padding: 0 16px;
-	  margin-top: 16px;
-	  overflow-x: auto;
-	  width: 100%;
-	  box-sizing: border-box;
-	}
-
-	.table-column {
-	  flex: 1;
-	  min-width: 0; /* позволяет сжиматься при переполнении */
-	}
-
-	.table-column > h2.table-title {
-	  margin: 0 0 8px 0;
-	  font-size: 22px;
-	}
-
-	/* Для мобильных: стекаем в колонку */
-	@media (max-width: 900px) {
-	  .tables-flex-container {
-		flex-direction: column;
-	  }
-	}
-	/* === ДВУХКОЛОНОЧНАЯ ФОРМА ВНУТРИ ПАНЕЛИ === */
-	.form-grid {
-	  display: flex;
-	  gap: 12px;
-	}
-
-	.form-col {
-	  flex: 1;
-	  min-width: 0;
-	}
-
-    .form-grid-three {
-      display: flex;
-      gap: 12px;
-    }
-    
-    .form-col-three {
-      flex: 1;
-      min-width: 0;
-    }
-    
-    /* Стиль для ссылки с подсказкой */
-    .help-link {
-      font-size: 11px;
-      color: #4a90e2;
-      text-decoration: none;
-      margin-top: 4px;
-      display: inline-block;
-    }
-    
-    .help-link:hover {
-      text-decoration: underline;
-      color: #5aa0f2;
-    }
-    
-    /* Подсказка (tooltip) */
-    .tooltip {
-      position: relative;
-      display: inline-block;
-      cursor: help;
-    }
-    
-    .tooltip .tooltiptext {
-      visibility: hidden;
-      width: 420px;
-      background-color: #2a2a3a;
-      color: #e0e0e0;
-      text-align: center;
-      border-radius: 6px;
-      padding: 6px;
-      position: absolute;
-      z-index: 1;
-	  /* top: 0%; */
-      left: 50%;
-      bottom: 125%;
-      left: 50%;
-      margin-left: -150px;
-      opacity: 1;
-      transition: opacity 0.3s;
-      border: 1px solid #444;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
-      font-size: 12px;
-      line-height: 1.4;
-      white-space: normal;
-    }
-    
-    .tooltip:hover .tooltiptext {
-      visibility: visible;
-      opacity: 1;
-    }
-    
-    /* Для мобильных: адаптация трехколоночной формы */
-    @media (max-width: 768px) {
-      .form-grid-three {
-        flex-direction: column;
-      }
-    }
-    
-    /* Стили для элементов выбора события */
-    #eventIdError {
-      color: #ff6b6b;
-      margin-top: 4px;
-      font-size: 12px;
-      display: none;
-    }
-    
-    .event-select-container {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    
-    .event-description {
-      font-size: 11px;
-      color: var(--text-light);
-      margin-top: 4px;
-      line-height: 1.3;
-    }
-    
-    .loading-events {
-      color: var(--text-light);
-      font-style: italic;
-      font-size: 12px;
-      text-align: center;
-      padding: 4px 0;
+      .controls-row { flex-direction: column; }
+      .form-grid-three { flex-direction: column; }
+      .tabs { flex-wrap: wrap; }
+      .tab-btn { flex: 1; text-align: center; min-width: 120px; }
+      .tables-flex-container { flex-direction: column; }
     }
   </style>
 </head>
@@ -413,7 +191,7 @@
 
 <div id="errorBox" class="error-box"></div>
 
-<!-- === Управление: онлайн + файл (в одну строку) === -->
+<!-- === Управление === -->
 <div class="controls-row">
   <!-- Левая панель: Онлайн авторизация -->
   <div class="panel">
@@ -421,7 +199,6 @@
     <div class="panel-body">
       <form id="onlineForm">
         <div class="form-grid-three">
-          <!-- Левая колонка: Invite Code и Password -->
           <div class="form-col-three">
             <div class="form-group">
               <label for="inviteCode">Invite Code:</label>
@@ -433,7 +210,6 @@
             </div>
           </div>
 
-          <!-- Центральная колонка: Выбор события -->
           <div class="form-col-three">
             <div class="form-group">
               <label for="eventIdSelect">Выберите событие войны:</label>
@@ -449,603 +225,514 @@
             </div>
           </div>
 
-          <!-- Правая колонка: День войны и кнопка -->
           <div class="form-col-three">
             <div class="form-group">
-              <label for="warDaySelect">День войны:</label>
-              <select id="warDaySelect">
-                <option value="0">Четверг</option>
-                <option value="1">Пятница</option>
-                <option value="2">Суббота</option>
-                <option value="3">Воскресенье</option>
-              </select>
+              <label>Действие:</label>
+              <button type="submit" id="loadBtn" class="btn btn-primary">Загрузить</button>
+              <div id="loadStatus"></div>
             </div>
-            <button type="submit" class="btn btn-primary">Загрузить данные гильдии</button>
           </div>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Правая панель: Загрузка из файла -->
+  <!-- Правая панель: Сводка соперников по дням -->
   <div class="panel">
-    <div class="panel-header file">Загрузить из файла</div>
+    <div class="panel-header file">
+      Соперники по дням
+      <span class="panel-actions">
+        <button type="button" class="mini-btn" title="Загрузить из файла" onclick="triggerFile()">📂</button>
+        <button type="button" class="mini-btn" title="Сохранить все 4 дня в JSON" onclick="saveToJson()">💾</button>
+        <button type="button" class="mini-btn" title="Скопировать список соперников" onclick="copyOpponents()">📋</button>
+      </span>
+    </div>
     <div class="panel-body">
-      <div class="form-group">
-        <label>Выберите JSON-файл:</label>
-        <input type="file" id="jsonFile" accept=".json" style="display:none;">
-        <div class="btn" onclick="document.getElementById('jsonFile').click()">Выбрать файл</div>
-        <div id="fileNameDisplay" style="margin-top: 8px; font-size: 13px; color: var(--text-light);">Файл не выбран</div>
-      </div>
-      <button type="button" class="btn" onclick="loadJsonFromFile()">Загрузить JSON</button>
+      <input type="file" id="jsonFile" accept=".json" style="display:none;">
+      <div id="fileNameDisplay" style="margin-bottom: 8px; font-size: 12px; color: var(--text-light); display:none;"></div>
+
+      <table class="summary-table">
+        <tbody id="summaryBody"></tbody>
+      </table>
+
+      <div id="copyStatus"></div>
     </div>
   </div>
 </div>
 
-<!-- === ТАБЛИЦЫ — ПОЛНАЯ ШИРИНА, БЕЗ ОТСТУПОВ === -->
-<div class="tables-flex-container">
-  <!-- Левая таблица: Моя гильдия -->
-  <div class="table-column">
-    <h2 class="table-title" id="myTitle">Моя гильдия</h2>
-    <div id="myKeep"></div>
+<!-- === Вкладки дней === -->
+<div class="tabs-container">
+  <div class="tabs">
+    <button class="tab-btn active" data-day="0">Четверг (День 1)</button>
+    <button class="tab-btn" data-day="1">Пятница (День 2)</button>
+    <button class="tab-btn" data-day="2">Суббота (День 3)</button>
+    <button class="tab-btn" data-day="3">Воскресенье (День 4)</button>
   </div>
+</div>
 
-  <!-- Правая таблица: Гильдия противника -->
-  <div class="table-column">
-    <h2 class="table-title" id="oppTitle">Гильдия противника</h2>
-    <div id="opponentKeep"></div>
+<div class="tabs-container" style="margin-top: 0;">
+  <div id="tab-0" class="tab-content active">
+    <div class="tables-flex-container">
+      <div class="table-column"><h2 class="table-title" id="myTitle-0">Моя гильдия</h2><div id="myKeep-0"></div></div>
+      <div class="table-column"><h2 class="table-title" id="oppTitle-0">Гильдия противника</h2><div id="opponentKeep-0"></div></div>
+    </div>
+  </div>
+  <div id="tab-1" class="tab-content">
+    <div class="tables-flex-container">
+      <div class="table-column"><h2 class="table-title" id="myTitle-1">Моя гильдия</h2><div id="myKeep-1"></div></div>
+      <div class="table-column"><h2 class="table-title" id="oppTitle-1">Гильдия противника</h2><div id="opponentKeep-1"></div></div>
+    </div>
+  </div>
+  <div id="tab-2" class="tab-content">
+    <div class="tables-flex-container">
+      <div class="table-column"><h2 class="table-title" id="myTitle-2">Моя гильдия</h2><div id="myKeep-2"></div></div>
+      <div class="table-column"><h2 class="table-title" id="oppTitle-2">Гильдия противника</h2><div id="opponentKeep-2"></div></div>
+    </div>
+  </div>
+  <div id="tab-3" class="tab-content">
+    <div class="tables-flex-container">
+      <div class="table-column"><h2 class="table-title" id="myTitle-3">Моя гильдия</h2><div id="myKeep-3"></div></div>
+      <div class="table-column"><h2 class="table-title" id="oppTitle-3">Гильдия противника</h2><div id="opponentKeep-3"></div></div>
+    </div>
   </div>
 </div>
 
 <script>
 // =============== Константы ===============
 const LOCATION_NAMES = {
-  'Rank1Loc1': 'Святилище',
-  'Rank1Loc2': 'Поляна',
-  'Rank2Loc1': 'Портал',
-  'Rank2Loc2': 'Изготовитель луков',
-  'Rank2Loc3': 'Кухня',
-  'Rank3Loc1': 'Храм',
-  'Rank3Loc2': 'Аптекарь',
-  'Rank3Loc3': 'Лабиринт',
+  'Rank1Loc1': 'Святилище', 'Rank1Loc2': 'Поляна',
+  'Rank2Loc1': 'Портал', 'Rank2Loc2': 'Изготовитель луков', 'Rank2Loc3': 'Кухня',
+  'Rank3Loc1': 'Храм', 'Rank3Loc2': 'Аптекарь', 'Rank3Loc3': 'Лабиринт',
   'Palace': 'Дворец'
 };
-
 const LOCATION_ORDER = [
-  'Rank1Loc1', 'Rank1Loc2', 'Rank2Loc1', 'Rank2Loc2', 'Rank2Loc3',
-  'Rank3Loc1', 'Rank3Loc2', 'Rank3Loc3', 'Palace'
+  'Rank1Loc1','Rank1Loc2','Rank2Loc1','Rank2Loc2','Rank2Loc3',
+  'Rank3Loc1','Rank3Loc2','Rank3Loc3','Palace'
 ];
+const COLORS = { brown:'#8B4513', purple:'#800080', yellow:'#FFD700', red:'#FF0000', green:'#00FF00', blue:'#0000FF' };
+const COLOR_MASKS = { brown:1, purple:4, yellow:16, red:64, green:256, blue:1024 };
 
-const COLORS = {
-  brown: '#8B4513', purple: '#800080', yellow: '#FFD700',
-  red: '#FF0000', green: '#00FF00', blue: '#0000FF'
-};
-const COLOR_MASKS = {
-  brown: 1, purple: 4, yellow: 16, red: 64, green: 256, blue: 1024
-};
+const DAY_NAMES = ['Четверг','Пятница','Суббота','Воскресенье'];
+const DAY_ABBR  = ['ЧТ','ПТ','СБ','ВС'];
 
-function getActiveColors(colorNumber) {
-  const res = [];
-  for (const [name, mask] of Object.entries(COLOR_MASKS)) {
-    if (colorNumber & mask) res.push({ name, color: COLORS[name] });
-  }
+// =============== Состояние ===============
+let warData = { 0:null, 1:null, 2:null, 3:null };
+let weaponsCache=null, troopsCache=null, kingdomsCache=null, classesCache=null;
+const DATA_DIR = 'gems_of_war_data';
+
+// Ключи localStorage
+const LS_INVITE = 'gwd_invite';
+const LS_PASSWORD = 'gwd_password';   // в открытом виде — по требованию
+const LS_WARDATA = 'gwd_wardata';
+
+// =============== Утилиты ===============
+function showError(msg){ const el=document.getElementById('errorBox'); el.textContent=msg; el.style.display='block'; }
+function hideError(){ document.getElementById('errorBox').style.display='none'; }
+
+function getActiveColors(colorNumber){
+  const res=[];
+  for(const [name,mask] of Object.entries(COLOR_MASKS)) if(colorNumber & mask) res.push({name,color:COLORS[name]});
   return res;
 }
-
-function createColorWheelSVG(activeColors) {
-  const div = document.createElement('div');
-  div.className = 'cw-svg';
-  if (!activeColors || activeColors.length === 0) {
-    div.innerHTML = '<svg width="24" height="24" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="#222"/></svg>';
-    return div;
+function createColorWheelSVG(activeColors){
+  const div=document.createElement('div'); div.className='cw-svg';
+  if(!activeColors||activeColors.length===0){
+    div.innerHTML='<svg width="24" height="24" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="#222"/></svg>'; return div;
   }
-  if (activeColors.length === 1) {
-    const c = activeColors[0];
-    div.innerHTML = `<svg width="24" height="24" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="${c.color}"/></svg>`;
-    return div;
+  if(activeColors.length===1){
+    const c=activeColors[0];
+    div.innerHTML=`<svg width="24" height="24" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="${c.color}"/></svg>`; return div;
   }
-  const sorted = ['brown','purple','yellow','red','green','blue']
-    .map(n => activeColors.find(c => c.name === n)).filter(Boolean);
-  const r = 45, cx = 50, cy = 50, seg = 360 / sorted.length;
-  let paths = '';
-  for (let i = 0; i < sorted.length; i++) {
-    const a1 = i * seg - 90, a2 = (i+1) * seg - 90;
-    const x1 = cx + r * Math.cos(a1 * Math.PI/180);
-    const y1 = cy + r * Math.sin(a1 * Math.PI/180);
-    const x2 = cx + r * Math.cos(a2 * Math.PI/180);
-    const y2 = cy + r * Math.sin(a2 * Math.PI/180);
-    const la = seg > 180 ? 1 : 0;
-    const d = `M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${la} 1 ${x2} ${y2} Z`;
-    paths += `<path d="${d}" fill="${sorted[i].color}"/>`;
+  const sorted=['brown','purple','yellow','red','green','blue'].map(n=>activeColors.find(c=>c.name===n)).filter(Boolean);
+  const r=45,cx=50,cy=50,seg=360/sorted.length; let paths='';
+  for(let i=0;i<sorted.length;i++){
+    const a1=i*seg-90,a2=(i+1)*seg-90;
+    const x1=cx+r*Math.cos(a1*Math.PI/180),y1=cy+r*Math.sin(a1*Math.PI/180);
+    const x2=cx+r*Math.cos(a2*Math.PI/180),y2=cy+r*Math.sin(a2*Math.PI/180);
+    const la=seg>180?1:0;
+    paths+=`<path d="M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${la} 1 ${x2} ${y2} Z" fill="${sorted[i].color}"/>`;
   }
-  div.innerHTML = `<svg width="24" height="24" viewBox="0 0 100 100">${paths}</svg>`;
-  return div;
+  div.innerHTML=`<svg width="24" height="24" viewBox="0 0 100 100">${paths}</svg>`; return div;
 }
 
 // =============== Кэши справочников ===============
-let weaponsCache = null, troopsCache = null, kingdomsCache = null, classesCache = null;
-const DATA_DIR = 'gems_of_war_data';
-
-async function loadJSON(filename) {
-  try {
-    const res = await fetch(`${DATA_DIR}/${filename}`);
-    if (!res.ok) throw '';
-    return await res.json();
-  } catch {
-    const res = await fetch(filename);
-    if (!res.ok) throw new Error(`Не найден ${filename}`);
-    return await res.json();
+async function loadJSON(filename){
+  try{
+    const res=await fetch(`${DATA_DIR}/${filename}`); if(!res.ok) throw ''; return await res.json();
+  }catch{
+    const res=await fetch(filename); if(!res.ok) throw new Error(`Не найден ${filename}`); return await res.json();
   }
 }
-
-async function ensureLoaded() {
-  if (!weaponsCache || !troopsCache || !kingdomsCache || !classesCache) {
-    const [w, t, k, c] = await Promise.all([
-      loadJSON('Weapons_Russian.json'),
-      loadJSON('Troops_Russian.json'),
-      loadJSON('Kingdoms_Russian.json'),
-      loadJSON('ClassesDetails_Russian.json')
+async function ensureLoaded(){
+  if(!weaponsCache||!troopsCache||!kingdomsCache||!classesCache){
+    const [w,t,k,c]=await Promise.all([
+      loadJSON('Weapons_Russian.json'), loadJSON('Troops_Russian.json'),
+      loadJSON('Kingdoms_Russian.json'), loadJSON('ClassesDetails_Russian.json')
     ]);
-    weaponsCache = w.weapons || w;
-    troopsCache = t.troops || t;
-    kingdomsCache = k.kingdoms || k;
-    classesCache = c.classes || c;
+    weaponsCache=w.weapons||w; troopsCache=t.troops||t; kingdomsCache=k.kingdoms||k; classesCache=c.classes||c;
   }
 }
-
-function getItemName(id) {
-  if (id >= 1000 && id <= 1999) {
-    const w = weaponsCache?.find(x => x.id == id);
-    return w ? w.name : `W:${id}`;
-  }
-  if (id >= 6000 && id <= 7999) {
-    const t = troopsCache?.find(x => x.id == id);
-    return t ? t.name : `T:${id}`;
-  }
+function getItemName(id){
+  if(id>=1000&&id<=1999){ const w=weaponsCache?.find(x=>x.id==id); return w?w.name:`W:${id}`; }
+  if(id>=6000&&id<=7999){ const t=troopsCache?.find(x=>x.id==id); return t?t.name:`T:${id}`; }
   return `ID:${id}`;
 }
-
-function getItemColors(id) {
-  if (id >= 1000 && id <= 1999) {
-    const w = weaponsCache?.find(x => x.id == id);
-    return w ? w.colors || 0 : 0;
-  }
-  if (id >= 6000 && id <= 7999) {
-    const t = troopsCache?.find(x => x.id == id);
-    return t ? t.colors || 0 : 0;
-  }
+function getItemColors(id){
+  if(id>=1000&&id<=1999){ const w=weaponsCache?.find(x=>x.id==id); return w?w.colors||0:0; }
+  if(id>=6000&&id<=7999){ const t=troopsCache?.find(x=>x.id==id); return t?t.colors||0:0; }
   return 0;
 }
-
-function getBannerInfo(bannerId) {
-  const k = kingdomsCache?.find(x => x.id == bannerId);
-  return {
-    name: k?.bannerName || `Флаг ${bannerId}`,
-    img: k?.bannerImageUrl ? `${DATA_DIR}/banners/${k.bannerImageUrl}` : null
-  };
+function getBannerInfo(bannerId){
+  const k=kingdomsCache?.find(x=>x.id==bannerId);
+  return { name:k?.bannerName||`Флаг ${bannerId}`, img:k?.bannerImageUrl?`${DATA_DIR}/banners/${k.bannerImageUrl}`:null };
 }
-
-function getClassInfo(classCode) {
-  if (!classCode) return { name: '—', img: null };
-  const cls = classesCache?.find(c => c.classCode === classCode);
-  return {
-    name: cls?.name || classCode,
-    img: cls?.imageUrl ? `${DATA_DIR}/classes/${cls.imageUrl}` : null
-  };
+function getClassInfo(classCode){
+  if(!classCode) return {name:'—',img:null};
+  const cls=classesCache?.find(c=>c.classCode===classCode);
+  return { name:cls?.name||classCode, img:cls?.imageUrl?`${DATA_DIR}/classes/${cls.imageUrl}`:null };
 }
 
 // =============== Рендеринг таблиц ===============
-function renderGuildSection(containerId, data, titleElId, defaultTitle) {
-  const container = document.getElementById(containerId);
-  const titleEl = document.getElementById(titleElId);
-  titleEl.textContent = titleElId === 'myTitle' ? 'Моя гильдия' : defaultTitle;
-
-  container.innerHTML = '';
-
-  if (!data?.DefenceData) {
-    container.innerHTML = '<p style="text-align:center; padding:24px; color:#aaa;">Нет данных</p>';
-    return;
+function renderGuildSection(containerId,data,titleElId,defaultTitle){
+  const container=document.getElementById(containerId);
+  const titleEl=document.getElementById(titleElId);
+  titleEl.textContent=defaultTitle;
+  container.innerHTML='';
+  if(!data?.DefenceData){
+    container.innerHTML='<p style="text-align:center; padding:24px; color:#aaa;">Нет данных</p>'; return;
   }
-
-  for (const locKey of LOCATION_ORDER) {
-    const locData = data.DefenceData[locKey];
-    if (!locData || !Array.isArray(locData.Defenders)) continue;
-
-    const defenders = locData.Defenders;
-    const rows = [...defenders];
-    while (rows.length < 3) rows.push(null);
-    rows.length = 3;
-
-    const sectionName = LOCATION_NAMES[locKey] || locKey;
-    const header = document.createElement('div');
-    header.className = 'section-header';
-    header.textContent = sectionName;
+  for(const locKey of LOCATION_ORDER){
+    const locData=data.DefenceData[locKey];
+    if(!locData||!Array.isArray(locData.Defenders)) continue;
+    const rows=[...locData.Defenders];
+    while(rows.length<3) rows.push(null);
+    rows.length=3;
+    const header=document.createElement('div');
+    header.className='section-header';
+    header.textContent=LOCATION_NAMES[locKey]||locKey;
     container.appendChild(header);
 
-	const tbl = document.createElement('table');
-	tbl.innerHTML = `
-	  <thead class="table-header-row">
-		<tr>
-		  <th class="col-name">Name</th>
-		  <th class="col-level">Level</th>
-		  <th class="col-troops">Troops</th>
-		  <th class="col-banner">Banner</th>
-		  <th class="col-class">Class</th>
-		</tr>
-	  </thead>
-	  <tbody class="table-body-rows"></tbody>
-	`;
-    const tbody = tbl.querySelector('tbody');
-
-    for (const def of rows) {
-      const tr = tbody.insertRow();
-
-      const cells = [];
-      for (let i = 0; i < 5; i++) {
-        const cell = tr.insertCell();
-        cells.push(cell);
-        if (!def) {
-          const filler = document.createElement('div');
-          filler.style.height = '100%';
-          filler.style.width = '100%';
-          cell.appendChild(filler);
-        }
+    const tbl=document.createElement('table');
+    tbl.innerHTML=`
+      <thead class="table-header-row">
+        <tr>
+          <th class="col-name">Name</th><th class="col-level">Level</th>
+          <th class="col-troops">Troops</th><th class="col-banner">Banner</th><th class="col-class">Class</th>
+        </tr>
+      </thead>
+      <tbody class="table-body-rows"></tbody>`;
+    const tbody=tbl.querySelector('tbody');
+    for(const def of rows){
+      const tr=tbody.insertRow(); const cells=[];
+      for(let i=0;i<5;i++){
+        const cell=tr.insertCell(); cells.push(cell);
+        if(!def){ const f=document.createElement('div'); f.style.height='100%'; f.style.width='100%'; cell.appendChild(f); }
       }
-
-      if (!def) continue;
-
-      cells[0].textContent = def.Name || '—';
-      cells[1].textContent = def.Level || '—';
-
-      // Troops
-      const troopsCell = cells[2];
-      const troopIds = def.DefenceTeam?.Troops || [];
-      if (troopIds.length > 0) {
-        const fragment = document.createDocumentFragment();
-        for (const id of troopIds) {
-          const rowDiv = document.createElement('div');
-          rowDiv.className = 'troop-row';
+      if(!def) continue;
+      cells[0].textContent=def.Name||'—';
+      cells[1].textContent=def.Level||'—';
+      const troopsCell=cells[2];
+      const troopIds=def.DefenceTeam?.Troops||[];
+      if(troopIds.length>0){
+        const frag=document.createDocumentFragment();
+        for(const id of troopIds){
+          const rowDiv=document.createElement('div'); rowDiv.className='troop-row';
           rowDiv.appendChild(createColorWheelSVG(getActiveColors(getItemColors(id))));
           rowDiv.appendChild(document.createTextNode(getItemName(id)));
-          fragment.appendChild(rowDiv);
+          frag.appendChild(rowDiv);
         }
-        troopsCell.appendChild(fragment);
-      } else {
-        troopsCell.textContent = '—';
-      }
-
-      // Banner
-      const bannerCell = cells[3];
-      const bannerId = def.DefenceTeam?.Banner;
-      if (bannerId) {
-        const { name, img } = getBannerInfo(bannerId);
-        const div = document.createElement('div');
-        div.className = 'banner-icon';
-        if (img) {
-          const imgEl = document.createElement('img');
-          imgEl.src = img;
-          imgEl.alt = name;
-          div.appendChild(imgEl);
-        }
-        div.appendChild(document.createTextNode(name));
-        bannerCell.appendChild(div);
-      } else {
-        bannerCell.textContent = '—';
-      }
-
-      // Class
-      const classCell = cells[4];
-      const classCode = def.DefenceTeam?.Class;
-      if (classCode) {
-        const { name, img } = getClassInfo(classCode);
-        const div = document.createElement('div');
-        div.className = 'class-icon';
-        if (img) {
-          const imgEl = document.createElement('img');
-          imgEl.src = img;
-          imgEl.alt = name;
-          div.appendChild(imgEl);
-        }
-        div.appendChild(document.createTextNode(name));
-        classCell.appendChild(div);
-      } else {
-        classCell.textContent = '—';
-      }
+        troopsCell.appendChild(frag);
+      } else troopsCell.textContent='—';
+      const bannerCell=cells[3];
+      const bannerId=def.DefenceTeam?.Banner;
+      if(bannerId){
+        const {name,img}=getBannerInfo(bannerId);
+        const div=document.createElement('div'); div.className='banner-icon';
+        if(img){ const i=document.createElement('img'); i.src=img; i.alt=name; div.appendChild(i); }
+        div.appendChild(document.createTextNode(name)); bannerCell.appendChild(div);
+      } else bannerCell.textContent='—';
+      const classCell=cells[4];
+      const classCode=def.DefenceTeam?.Class;
+      if(classCode){
+        const {name,img}=getClassInfo(classCode);
+        const div=document.createElement('div'); div.className='class-icon';
+        if(img){ const i=document.createElement('img'); i.src=img; i.alt=name; div.appendChild(i); }
+        div.appendChild(document.createTextNode(name)); classCell.appendChild(div);
+      } else classCell.textContent='—';
     }
-
     container.appendChild(tbl);
   }
 }
 
-// =============== Утилиты ===
-function showError(msg) {
-  const el = document.getElementById('errorBox');
-  el.textContent = msg;
-  el.style.display = 'block';
-}
-function hideError() {
-  document.getElementById('errorBox').style.display = 'none';
-}
-
-// =============== Загрузка и обработка событий войны ===============
-function formatDate(date) {
-  const d = String(date.getDate()).padStart(2, '0');
-  const m = String(date.getMonth() + 1).padStart(2, '0');
-  const y = date.getFullYear();
- //return `${d}-${m}`;
-  return `${d}.${m}.${y}`;
+function renderDay(day){
+  const data=warData[day];
+  if(!data) return;
+  const myData=data.MyKeepData;
+  const oppData=data.OpponentKeepData;
+  const oppName=oppData?.GuildData?.Name||'Гильдия противника';
+  renderGuildSection(`myKeep-${day}`,myData,`myTitle-${day}`,`Моя гильдия (${DAY_NAMES[day]})`);
+  renderGuildSection(`opponentKeep-${day}`,oppData,`oppTitle-${day}`,`${oppName} (${DAY_NAMES[day]})`);
+  updateOpponentSummary();
 }
 
-function showErrorEvents(message) {
-  const errorEl = document.getElementById('eventIdError');
-  errorEl.textContent = message;
-  errorEl.style.display = 'block';
-  
-  const select = document.getElementById('eventIdSelect');
-  select.innerHTML = '<option value="">Ошибка загрузки событий</option>';
+// =============== Таблица-сводка соперников ===============
+function getOpponentName(day){
+  return warData[day]?.OpponentKeepData?.GuildData?.Name || null;
+}
+function updateOpponentSummary(){
+  const body=document.getElementById('summaryBody');
+  body.innerHTML='';
+  for(let i=0;i<4;i++){
+    const name=getOpponentName(i);
+    const tr=document.createElement('tr');
+    const tdDay=document.createElement('td');
+    tdDay.className='day-cell';
+    tdDay.textContent=DAY_NAMES[i];
+    const tdOpp=document.createElement('td');
+    if(name){ tdOpp.className='opp-cell'; tdOpp.textContent=name; }
+    else { tdOpp.className='opp-cell empty'; tdOpp.textContent='— не загружено'; }
+    tr.appendChild(tdDay); tr.appendChild(tdOpp);
+    body.appendChild(tr);
+  }
 }
 
-async function loadEventsFile() {
-  try {
-    // Сначала попробуем локальный файл
-    let response = await fetch(`${DATA_DIR}/LiveEvents_pcmob.txt`);
-    if (!response.ok) {
-      // Попробуем удаленный
-      response = await fetch('https://garyatrics.com/taran-data/LiveEvents_pcmob.txt');
-    }
-    if (!response.ok) throw new Error('Не удалось загрузить список событий');
-    
-    const text = await response.text();
-    parseEventsText(text);
-  } catch (error) {
-    console.error('Ошибка загрузки событий:', error);
+// =============== Копирование в буфер ===============
+function copyOpponents(){
+  const lines=[];
+  for(let i=0;i<4;i++){
+    const name=getOpponentName(i)||'—';
+    lines.push(`${DAY_ABBR[i]}: ${name}`);
+  }
+  copyText(lines.join('\n'));
+}
+function showCopyStatus(msg,ok=true){
+  const el=document.getElementById('copyStatus');
+  el.textContent=msg; el.className=ok?'ok':'err';
+  setTimeout(()=>{ el.textContent=''; el.className=''; },3000);
+}
+function copyText(text){
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(text).then(()=>showCopyStatus('✅ Скопировано')).catch(()=>fallbackCopy(text));
+  } else fallbackCopy(text);
+}
+function fallbackCopy(text){
+  const ta=document.createElement('textarea');
+  ta.value=text; ta.setAttribute('readonly','');
+  ta.style.position='fixed'; ta.style.top='0'; ta.style.left='0'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0,text.length);
+  let ok=false; try{ ok=document.execCommand('copy'); }catch(e){ ok=false; }
+  document.body.removeChild(ta);
+  if(ok) showCopyStatus('✅ Скопировано'); else showCopyStatus('❌ Не удалось — скопируйте вручную',false);
+}
+
+// =============== localStorage ===============
+function saveToLocalStorage(invite, password){
+  try{
+    localStorage.setItem(LS_INVITE, invite);
+    localStorage.setItem(LS_PASSWORD, password);
+    localStorage.setItem(LS_WARDATA, JSON.stringify(warData));
+  }catch(e){ console.warn('Не удалось сохранить в localStorage:', e); }
+}
+async function restoreFromLocalStorage(){
+  const inv=localStorage.getItem(LS_INVITE);
+  const pwd=localStorage.getItem(LS_PASSWORD);
+  if(inv) document.getElementById('inviteCode').value=inv;
+  if(pwd) document.getElementById('password').value=pwd;
+
+  const wd=localStorage.getItem(LS_WARDATA);
+  if(wd){
+    try{
+      await ensureLoaded();
+      const parsed=JSON.parse(wd);
+      let restored=0;
+      for(const k of Object.keys(parsed)){
+        const day=parseInt(k,10);
+        if(parsed[k] && parsed[k].MyKeepData){ warData[day]=parsed[k]; renderDay(day); restored++; }
+      }
+      if(restored>0) document.getElementById('loadStatus').textContent=`Восстановлено из кэша: ${restored} дн.`;
+    }catch(e){ console.warn('Не удалось восстановить данные:', e); }
+  }
+  updateLoadButtonLabel();
+}
+function updateLoadButtonLabel(){
+  const hasData = !!localStorage.getItem(LS_WARDATA);
+  document.getElementById('loadBtn').textContent = hasData ? 'Обновить' : 'Загрузить';
+}
+
+// =============== Загрузка событий ===============
+function formatDate(date){
+  const d=String(date.getDate()).padStart(2,'0');
+  const m=String(date.getMonth()+1).padStart(2,'0');
+  return `${d}.${m}.${date.getFullYear()}`;
+}
+function showErrorEvents(message){
+  const errorEl=document.getElementById('eventIdError');
+  errorEl.textContent=message; errorEl.style.display='block';
+  document.getElementById('eventIdSelect').innerHTML='<option value="">Ошибка загрузки событий</option>';
+}
+async function loadEventsFile(){
+  try{
+    let response=await fetch(`${DATA_DIR}/LiveEvents_pcmob.txt`);
+    if(!response.ok) response=await fetch('https://garyatrics.com/taran-data/LiveEvents_pcmob.txt');
+    if(!response.ok) throw new Error('Не удалось загрузить список событий');
+    parseEventsText(await response.text());
+  }catch(error){
+    console.error('Ошибка загрузки событий:',error);
     showErrorEvents('Не удалось загрузить список событий. Проверьте подключение к интернету.');
   }
 }
-
-function parseEventsText(text) {
-  const lines = text.split('\n').filter(line => line.trim() !== '');
-  const events = [];
-  const now = Date.now() / 1000; // текущее время в секундах
-
-  for (const line of lines) {
-    if (line.includes('~~0~~0')) {
-      const parts = line.split('~~');
-      // Проверяем, что строка имеет правильный формат и последние два поля - нули
-      if (parts.length >= 5 && parts[3] === '0' && parts[4].trim() === '0') {
-        const startEpoch = parseInt(parts[0]);
-        const endEpoch = parseInt(parts[1]);
-        const eventId = parseInt(parts[2]);
-        if (!isNaN(startEpoch) && !isNaN(endEpoch) && !isNaN(eventId)) {
-          events.push({ start: startEpoch, end: endEpoch, eventId });
-        }
+function parseEventsText(text){
+  const lines=text.split('\n').filter(l=>l.trim()!=='');
+  const events=[]; const now=Date.now()/1000;
+  for(const line of lines){
+    if(line.includes('~~0~~0')){
+      const parts=line.split('~~');
+      if(parts.length>=5&&parts[3]==='0'&&parts[4].trim()==='0'){
+        const startEpoch=parseInt(parts[0]),endEpoch=parseInt(parts[1]),eventId=parseInt(parts[2]);
+        if(!isNaN(startEpoch)&&!isNaN(endEpoch)&&!isNaN(eventId)) events.push({start:startEpoch,end:endEpoch,eventId});
       }
     }
   }
-
-  // Сортируем события по дате начала
-  events.sort((a, b) => a.start - b.start);
-
-  // Находим текущее событие (в котором сейчас находимся)
-  let currentEventIndex = -1;
-  for (let i = 0; i < events.length; i++) {
-    if (now >= events[i].start && now <= events[i].end) {
-      currentEventIndex = i;
-      break;
-    }
-  }
-
-  let selectedEvents = [];
-  
-  if (currentEventIndex !== -1) {
-    // Есть текущее событие - берем предыдущее, текущее и следующее
-    if (currentEventIndex > 0) {
-      selectedEvents.push(events[currentEventIndex - 1]);
-    }
+  events.sort((a,b)=>a.start-b.start);
+  let currentEventIndex=-1;
+  for(let i=0;i<events.length;i++){ if(now>=events[i].start&&now<=events[i].end){ currentEventIndex=i; break; } }
+  let selectedEvents=[];
+  if(currentEventIndex!==-1){
+    if(currentEventIndex>0) selectedEvents.push(events[currentEventIndex-1]);
     selectedEvents.push(events[currentEventIndex]);
-    if (currentEventIndex < events.length - 1) {
-      selectedEvents.push(events[currentEventIndex + 1]);
-    }
+    if(currentEventIndex<events.length-1) selectedEvents.push(events[currentEventIndex+1]);
   } else {
-    // Нет текущего события - ищем ближайшее прошлое и будущее
-    let lastPast = null;
-    let nextFuture = null;
-    
-    // Ищем последнее прошедшее событие
-    for (let i = events.length - 1; i >= 0; i--) {
-      if (events[i].end < now) {
-        lastPast = events[i];
-        break;
-      }
-    }
-    
-    // Ищем ближайшее будущее событие
-    for (let i = 0; i < events.length; i++) {
-      if (events[i].start > now) {
-        nextFuture = events[i];
-        break;
-      }
-    }
-    
-    if (lastPast) selectedEvents.push(lastPast);
-    if (nextFuture) selectedEvents.push(nextFuture);
+    let lastPast=null,nextFuture=null;
+    for(let i=events.length-1;i>=0;i--){ if(events[i].end<now){ lastPast=events[i]; break; } }
+    for(let i=0;i<events.length;i++){ if(events[i].start>now){ nextFuture=events[i]; break; } }
+    if(lastPast) selectedEvents.push(lastPast);
+    if(nextFuture) selectedEvents.push(nextFuture);
   }
-
-  // Заполняем select
-  const select = document.getElementById('eventIdSelect');
-  select.innerHTML = ''; // очищаем
-
-  if (selectedEvents.length === 0) {
-    const option = document.createElement('option');
-    option.value = '';
-    option.textContent = 'Нет доступных событий';
-    option.disabled = true;
+  const select=document.getElementById('eventIdSelect');
+  select.innerHTML='';
+  if(selectedEvents.length===0){
+    const option=document.createElement('option');
+    option.value=''; option.textContent='Нет доступных событий'; option.disabled=true;
     select.appendChild(option);
     showErrorEvents('Не найдено подходящих событий для отображения.');
     return;
   }
-
-  // Добавляем опции в select
-  selectedEvents.forEach(event => {
-    const startDate = new Date(event.start * 1000);
-    const endDate = new Date(event.end * 1000);
-    //const label = `${formatDate(startDate)}-${formatDate(endDate)} (EventId: ${event.eventId})`;
-	const label = `${formatDate(startDate)}-${formatDate(endDate)}`;
-    const option = document.createElement('option');
-    option.value = event.eventId;
-    option.textContent = label;
+  selectedEvents.forEach(event=>{
+    const startDate=new Date(event.start*1000),endDate=new Date(event.end*1000);
+    const option=document.createElement('option');
+    option.value=event.eventId;
+    option.textContent=`${formatDate(startDate)}-${formatDate(endDate)}`;
     select.appendChild(option);
   });
-
-  // Скрываем ошибку, если была
-  document.getElementById('eventIdError').style.display = 'none';
+  document.getElementById('eventIdError').style.display='none';
 }
 
-// =============== Обработка онлайн-загрузки ===
-document.getElementById('onlineForm').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  hideError();
-
-  const inviteCode = document.getElementById('inviteCode').value.trim().toUpperCase();
-  const password = document.getElementById('password').value;
-  const warDay = parseInt(document.getElementById('warDaySelect').value, 10);
-  const eventIdSelect = document.getElementById('eventIdSelect');
-  const EventId = parseInt(eventIdSelect.value, 10);
-
-  if (!inviteCode || !password) {
-    showError('Введите Invite Code и пароль');
-    return;
-  }
-
-  if (!eventIdSelect.value) {
-    showError('Выберите событие войны из списка');
-    return;
-  }
-
-  if (isNaN(EventId) || EventId <= 0) {
-    showError('Выбрано недопустимое событие войны');
-    return;
-  }
-  
-  try {
-    const apiUrl = "https://pcmob.parse.gemsofwar.com/call_function";
-
-    // ШАГ 1: Получить username по Invite Code
-    const profileReq = { functionName: "get_hero_profile", NameCode: inviteCode };
-    const profileResp = await fetch(apiUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(profileReq)
+// =============== Онлайн-загрузка всех 4 дней (принудительно) ===============
+document.getElementById('onlineForm').addEventListener('submit',async(e)=>{
+  e.preventDefault(); hideError();
+  const inviteCode=document.getElementById('inviteCode').value.trim().toUpperCase();
+  const password=document.getElementById('password').value;
+  const eventIdSelect=document.getElementById('eventIdSelect');
+  const EventId=parseInt(eventIdSelect.value,10);
+  const loadStatus=document.getElementById('loadStatus');
+  const loadBtn=document.getElementById('loadBtn');
+  if(!inviteCode||!password){ showError('Введите Invite Code и пароль'); return; }
+  if(!eventIdSelect.value){ showError('Выберите событие войны из списка'); return; }
+  if(isNaN(EventId)||EventId<=0){ showError('Выбрано недопустимое событие войны'); return; }
+  loadBtn.disabled=true; const origLabel=loadBtn.textContent; loadBtn.textContent='Загрузка...';
+  try{
+    const apiUrl="https://pcmob.parse.gemsofwar.com/call_function";
+    loadStatus.textContent='Получение профиля...';
+    const profileResp=await fetch(apiUrl,{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({functionName:"get_hero_profile",NameCode:inviteCode})
     });
-
-    if (!profileResp.ok) {
-      throw new Error(`Ошибка профиля: ${profileResp.status} ${profileResp.statusText}`);
-    }
-
-    const profileJson = await profileResp.json();
-    console.log('🔍 Профиль:', profileJson);
-
-    const realUsername = profileJson?.result?.ProfileData?.username;
-    if (!realUsername || realUsername === "null") {
-      throw new Error('Invite Code не найден или недействителен.');
-    }
-
-    console.log(`📅 EventId: ${EventId}, WarDay: ${warDay}`);
-
-    // ШАГ 2: Запрос данных войны
-    const warReq = {
-      functionName: "guild_wars_get_guild_keep_data",
-      username: realUsername,
-      password: password,
-      EventId: EventId,
-      WarDay: warDay,
-      NumWars: 4
-    };
-
-    const warResp = await fetch(apiUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(warReq)
+    if(!profileResp.ok) throw new Error(`Ошибка профиля: ${profileResp.status}`);
+    const profileJson=await profileResp.json();
+    const realUsername=profileJson?.result?.ProfileData?.username;
+    if(!realUsername||realUsername==="null") throw new Error('Invite Code не найден или недействителен.');
+    loadStatus.textContent='Загрузка данных за 4 дня...';
+    const requests=[0,1,2,3].map(day=>{
+      const warReq={functionName:"guild_wars_get_guild_keep_data",username:realUsername,password,EventId,WarDay:day,NumWars:4};
+      return fetch(apiUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(warReq)})
+        .then(res=>{ if(!res.ok) throw new Error(`HTTP ${res.status}`); return res.json(); })
+        .then(json=>({day,json,error:null}))
+        .catch(err=>({day,json:null,error:err.message}));
     });
-
-    if (!warResp.ok) {
-      const text = await warResp.text();
-      throw new Error(`HTTP ${warResp.status}: ${text}`);
-    }
-
-    const warJson = await warResp.json();
-    console.log('⚔️ Ответ:', warJson);
-
-    if (!warJson.result?.GuildKeepData) {
-      if (warJson.error) throw new Error(warJson.error);
-      throw new Error('Сервер не вернул GuildKeepData. Проверьте пароль, день войны или EventId.');
-    }
-
+    const results=await Promise.all(requests);
     await ensureLoaded();
-
-    const myData = warJson.result.GuildKeepData.MyKeepData;
-    const oppData = warJson.result.GuildKeepData.OpponentKeepData;
-    const oppName = oppData?.GuildData?.Name || 'Гильдия противника';
-
-    renderGuildSection('myKeep', myData, 'myTitle', 'Моя гильдия');
-    renderGuildSection('opponentKeep', oppData, 'oppTitle', oppName);
-
-  } catch (err) {
-    console.error('❌ Ошибка:', err);
-    showError('Ошибка:\n' + (err.message || err));
+    let successCount=0;
+    results.forEach(({day,json,error})=>{
+      if(error){ console.warn(`Ошибка для дня ${DAY_NAMES[day]}:`,error); }
+      else if(json.result?.GuildKeepData){ warData[day]=json.result.GuildKeepData; renderDay(day); successCount++; }
+    });
+    loadStatus.textContent=`Загружено дней: ${successCount} из 4`;
+    if(successCount===0) showError('Не удалось получить данные ни за один день. Проверьте пароль и EventId.');
+    else { hideError(); saveToLocalStorage(inviteCode, password); updateLoadButtonLabel(); }
+  }catch(err){
+    console.error('❌ Ошибка:',err);
+    showError('Ошибка:\n'+(err.message||err));
+    document.getElementById('loadStatus').textContent='';
+  }finally{
+    loadBtn.disabled=false; loadBtn.textContent=document.getElementById('loadBtn').textContent==='Загрузка...' ? origLabel : document.getElementById('loadBtn').textContent;
   }
 });
 
-// =============== Загрузка из файла ===
-document.getElementById('jsonFile').addEventListener('change', function(e) {
-  const file = e.target.files[0];
-  const fileNameEl = document.getElementById('fileNameDisplay');
-  if (file) {
-    fileNameEl.textContent = file.name;
-    fileNameEl.style.color = '#4a90e2';
-  } else {
-    fileNameEl.textContent = 'Файл не выбран';
-    fileNameEl.style.color = 'var(--text-light)';
-  }
+// =============== Работа с файлом (иконки в панели) ===============
+function triggerFile(){ document.getElementById('jsonFile').click(); }
+document.getElementById('jsonFile').addEventListener('change',function(e){
+  const file=e.target.files[0];
+  const fileNameEl=document.getElementById('fileNameDisplay');
+  if(file){ fileNameEl.textContent='📄 '+file.name; fileNameEl.style.color='#4a90e2'; fileNameEl.style.display='block'; loadJsonFromFile(); }
+  else { fileNameEl.style.display='none'; }
 });
-
-async function loadJsonFromFile() {
-  const fileInput = document.getElementById('jsonFile');
-  const file = fileInput.files[0];
-  if (!file) {
-    showError('Выберите файл JSON.');
-    return;
-  }
-
-  try {
+async function loadJsonFromFile(){
+  const fileInput=document.getElementById('jsonFile');
+  const file=fileInput.files[0];
+  if(!file){ showError('Выберите файл JSON.'); return; }
+  try{
     await ensureLoaded();
-    const text = await file.text();
-    const json = JSON.parse(text);
-
-    const myData = json?.result?.GuildKeepData?.MyKeepData;
-    const oppData = json?.result?.GuildKeepData?.OpponentKeepData;
-    const oppName = oppData?.GuildData?.Name || 'Гильдия противника';
-
-    renderGuildSection('myKeep', myData, 'myTitle', 'Моя гильдия');
-    renderGuildSection('opponentKeep', oppData, 'oppTitle', oppName);
-
-    hideError();
-  } catch (e) {
-    console.error(e);
-    showError('Ошибка при загрузке файла:\n' + (e.message || e));
-  }
+    const json=JSON.parse(await file.text());
+    let loadedCount=0;
+    if(json["0"]&&json["0"].MyKeepData){
+      for(let i=0;i<4;i++){ if(json[i.toString()]){ warData[i]=json[i.toString()]; renderDay(i); loadedCount++; } }
+    } else if(json.result?.GuildKeepData){
+      warData[0]=json.result.GuildKeepData; renderDay(0); loadedCount=1;
+    } else if(Array.isArray(json)&&json.length>=1){
+      json.forEach((dayData,index)=>{ if(index<4&&dayData?.MyKeepData){ warData[index]=dayData; renderDay(index); loadedCount++; } });
+    }
+    if(loadedCount>0){ hideError(); document.getElementById('loadStatus').textContent=`Загружено из файла: ${loadedCount} дн.`; }
+    else showError('Неверный формат JSON файла. Ожидаются данные GuildKeepData.');
+  }catch(e){ console.error(e); showError('Ошибка при загрузке файла:\n'+(e.message||e)); }
+}
+function saveToJson(){
+  const dataToSave={}; let hasData=false;
+  for(let i=0;i<4;i++){ if(warData[i]){ dataToSave[i]=warData[i]; hasData=true; } }
+  if(!hasData){ showError('Нет данных для сохранения. Сначала загрузите данные онлайн или из файла.'); return; }
+  const blob=new Blob([JSON.stringify(dataToSave,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a'); a.href=url; a.download='guild_war_data_all_days.json';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
 }
 
-// Авто-верхний регистр для Invite Code
-document.getElementById('inviteCode').addEventListener('input', function () {
-  const start = this.selectionStart;
-  const end = this.selectionEnd;
-  this.value = this.value.toUpperCase();
-  this.setSelectionRange(start, end);
+// =============== Прочее ===============
+document.getElementById('inviteCode').addEventListener('input',function(){
+  const start=this.selectionStart,end=this.selectionEnd;
+  this.value=this.value.toUpperCase(); this.setSelectionRange(start,end);
 });
-
-// Загрузка списка событий при загрузке страницы
-document.addEventListener('DOMContentLoaded', loadEventsFile);
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(`tab-${btn.dataset.day}`).classList.add('active');
+  });
+});
+document.addEventListener('DOMContentLoaded',async()=>{
+  updateOpponentSummary();
+  loadEventsFile();
+  await restoreFromLocalStorage();
+});
 </script>
 </body>
 </html>
