@@ -345,6 +345,10 @@ const LS_INVITE = 'gwd_invite';
 const LS_PASSWORD = 'gwd_password';
 const LS_WARDATA = 'gwd_wardata';
 
+// Даты текущего выбранного события
+let currentEventStart = null;
+let currentEventEnd = null;
+
 // =============== Утилиты ===============
 function showError(msg){ const el=document.getElementById('errorBox'); el.textContent=msg; el.style.display='block'; }
 function hideError(){ document.getElementById('errorBox').style.display='none'; }
@@ -522,23 +526,54 @@ function updateOpponentSummary(){
   }
 }
 
-// =============== Копирование в буфер ===============
+// =============== Копирование в буфер с форматированием для Telegram ===============
 function copyOpponents(){
   const lines=[];
   for(let i=0;i<4;i++){
     const name=getOpponentName(i)||'—';
     lines.push(`${DAY_ABBR[i]}: ${name}`);
   }
-  copyText(lines.join('\n'));
+  
+  // Формируем текст с заголовком и датами
+  let text = '⚔️ Война Гильдий\n';
+  if(currentEventStart && currentEventEnd){
+    text += `${formatDate(currentEventStart)}-${formatDate(currentEventEnd)}\n\n`;
+  } else {
+    text += '\n';
+  }
+  text += lines.join('\n');
+  
+  // Формируем HTML для Telegram (жирный заголовок)
+  let html = '<b>⚔️ Война Гильдий</b><br>';
+  if(currentEventStart && currentEventEnd){
+    html += `${formatDate(currentEventStart)}-${formatDate(currentEventEnd)}<br><br>`;
+  } else {
+    html += '<br>';
+  }
+  html += lines.join('<br>');
+  
+  copyTextWithHTML(text, html);
 }
 function showCopyStatus(msg,ok=true){
   const el=document.getElementById('copyStatus');
   el.textContent=msg; el.className=ok?'ok':'err';
   setTimeout(()=>{ el.textContent=''; el.className=''; },3000);
 }
-function copyText(text){
+function copyTextWithHTML(text, html){
   if(navigator.clipboard && window.isSecureContext){
-    navigator.clipboard.writeText(text).then(()=>showCopyStatus('✅ Скопировано')).catch(()=>fallbackCopy(text));
+    // Пытаемся скопировать с HTML-форматированием
+    try{
+      const blob = new Blob([html], {type: 'text/html'});
+      const blobText = new Blob([text], {type: 'text/plain'});
+      const data = [new ClipboardItem({'text/html': blob, 'text/plain': blobText})];
+      navigator.clipboard.write(data).then(()=>showCopyStatus('✅ Скопировано с форматированием')).catch(()=>{
+        // Если не получилось с HTML, копируем обычный текст
+        navigator.clipboard.writeText(text).then(()=>showCopyStatus('✅ Скопировано')).catch(()=>fallbackCopy(text));
+      });
+    }catch(e){
+      // Fallback на обычный текст
+      navigator.clipboard.writeText(text).then(()=>showCopyStatus('✅ Скопировано')).catch(()=>fallbackCopy(text));
+    }
   } else fallbackCopy(text);
 }
 function fallbackCopy(text){
@@ -648,10 +683,27 @@ function parseEventsText(text){
     const option=document.createElement('option');
     option.value=event.eventId;
     option.textContent=`${formatDate(startDate)}-${formatDate(endDate)}`;
+    option.dataset.start=event.start;
+    option.dataset.end=event.end;
     select.appendChild(option);
   });
   document.getElementById('eventIdError').style.display='none';
+  // Автоматически выбираем первое событие и сохраняем его даты
+  if(selectedEvents.length>0){
+    const firstEvent=selectedEvents[0];
+    currentEventStart=new Date(firstEvent.start*1000);
+    currentEventEnd=new Date(firstEvent.end*1000);
+  }
 }
+
+// Обработчик изменения выбранного события
+document.getElementById('eventIdSelect').addEventListener('change', function(){
+  const selectedOption = this.options[this.selectedIndex];
+  if(selectedOption && selectedOption.dataset.start && selectedOption.dataset.end){
+    currentEventStart = new Date(parseInt(selectedOption.dataset.start)*1000);
+    currentEventEnd = new Date(parseInt(selectedOption.dataset.end)*1000);
+  }
+});
 
 // =============== Онлайн-загрузка всех 4 дней (принудительно) ===============
 document.getElementById('onlineForm').addEventListener('submit',async(e)=>{
