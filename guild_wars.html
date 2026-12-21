@@ -37,7 +37,7 @@
     .controls-row {
       display: flex; gap: 20px; max-width: 1600px; margin: 0 auto;
       padding: 0 16px; flex-wrap: wrap;
-      align-items: stretch;                 /* панели одной высоты */
+      align-items: stretch;
     }
     .panel {
       background: var(--panel-bg); border-radius: 8px; overflow: hidden;
@@ -150,8 +150,8 @@
     .col-name { width: 20%; white-space: normal; }
     .col-level { width: 8%; }
     .col-troops { width: 40%; }
-    .col-banner { width: 22%; vertical-align: middle; }
-    .col-class { width: 22%; }
+    .col-banner { width: 22%; vertical-align: middle; text-align: center; }
+    .col-class { width: 22%; vertical-align: middle; text-align: center; }
     .section-header {
       background: rgba(30,30,45,0.8); padding: 4px 10px; border-radius: 4px;
       font-weight: 600; color: var(--accent); margin: 16px 0 8px; width: 30%; font-size: 16px;
@@ -161,10 +161,31 @@
     .troop-row { display: flex; align-items: center; gap: 6px; margin: 2px 0; }
     .cw-svg { width: 24px; height: 24px; flex-shrink: 0; }
     .cw-svg svg { width: 100%; height: 100%; }
-    .banner-icon, .class-icon { display: flex; align-items: center; gap: 8px; }
-    .banner-icon img, .class-icon img {
-      width: 64px; height: 64px; object-fit: contain; border-radius: 4px;
-      background: #222; border: 1px solid var(--border);
+
+    /* Banner и Class: текст сверху, картинка снизу, всё по центру */
+    .banner-icon, .class-icon {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-align: center;
+      width: 100%;
+    }
+    .banner-icon img,
+    .class-icon img {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      border-radius: 4px;
+      background: #222;
+      border: 1px solid var(--border);
+    }
+    .banner-icon span,
+    .class-icon span {
+      display: block;
+      width: 100%;
+      word-break: break-word;
+      font-size: 12px;
     }
 
     /* === Формы === */
@@ -320,9 +341,8 @@ let warData = { 0:null, 1:null, 2:null, 3:null };
 let weaponsCache=null, troopsCache=null, kingdomsCache=null, classesCache=null;
 const DATA_DIR = 'gems_of_war_data';
 
-// Ключи localStorage
 const LS_INVITE = 'gwd_invite';
-const LS_PASSWORD = 'gwd_password';   // в открытом виде — по требованию
+const LS_PASSWORD = 'gwd_password';
 const LS_WARDATA = 'gwd_wardata';
 
 // =============== Утилиты ===============
@@ -416,8 +436,8 @@ function renderGuildSection(containerId,data,titleElId,defaultTitle){
     tbl.innerHTML=`
       <thead class="table-header-row">
         <tr>
-          <th class="col-name">Name</th><th class="col-level">Level</th>
-          <th class="col-troops">Troops</th><th class="col-banner">Banner</th><th class="col-class">Class</th>
+          <th class="col-name">Ник</th><th class="col-level">Уровень</th>
+          <th class="col-troops">Войска</th><th class="col-banner">Флаг</th><th class="col-class">Класс</th>
         </tr>
       </thead>
       <tbody class="table-body-rows"></tbody>`;
@@ -448,16 +468,22 @@ function renderGuildSection(containerId,data,titleElId,defaultTitle){
       if(bannerId){
         const {name,img}=getBannerInfo(bannerId);
         const div=document.createElement('div'); div.className='banner-icon';
+        const span=document.createElement('span');
+        span.textContent=name;
+        div.appendChild(span);
         if(img){ const i=document.createElement('img'); i.src=img; i.alt=name; div.appendChild(i); }
-        div.appendChild(document.createTextNode(name)); bannerCell.appendChild(div);
+        bannerCell.appendChild(div);
       } else bannerCell.textContent='—';
       const classCell=cells[4];
       const classCode=def.DefenceTeam?.Class;
       if(classCode){
         const {name,img}=getClassInfo(classCode);
         const div=document.createElement('div'); div.className='class-icon';
+        const span=document.createElement('span');
+        span.textContent=name;
+        div.appendChild(span);
         if(img){ const i=document.createElement('img'); i.src=img; i.alt=name; div.appendChild(i); }
-        div.appendChild(document.createTextNode(name)); classCell.appendChild(div);
+        classCell.appendChild(div);
       } else classCell.textContent='—';
     }
     container.appendChild(tbl);
